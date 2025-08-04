@@ -1,0 +1,42 @@
+﻿<Window x:Class="TestTask_InlyIT_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TestTask_InlyIT_WPF"
+        xmlns:views="clr-namespace:TestTask_InlyIT_WPF.View"
+        xmlns:vm="clr-namespace:TestTask_InlyIT_WPF.ViewModel"  
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="1200" MinWidth="1280" MinHeight="720">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:MovieListViewModel}">
+            <views:MoviesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MovieFavoriteListViewModel}">
+            <views:MoviesView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:MovieDetailViewModel}">
+            <views:MovieDetailView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Menu>
+            <MenuItem Header="Фильмы/Сериалы" Command="{Binding ToMoviesCommand}"/>
+            <MenuItem Header="Избранное" Command="{Binding ToFavoritesCommand}"/>
+        </Menu>
+
+        <ContentPresenter Content="{Binding Content}"
+                          HorizontalAlignment="Stretch" Height="auto"
+                          VerticalAlignment="Stretch" Grid.Row="1"/>
+    </Grid>
+
+
+</Window>
